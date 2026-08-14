@@ -1,3 +1,19 @@
-# zenit-polar-app
+# Zenit Polar
 
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-9pjcvlek)
+Tradutor web para a cifra simétrica Zenit Polar, desenvolvido com React, TypeScript, Vite e Tailwind CSS.
+
+## Desenvolvimento
+
+```sh
+npm install
+npm run dev
+```
+
+## Verificações
+
+```sh
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```

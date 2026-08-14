@@ -9,14 +9,6 @@ import { ZenitPolarLogo } from '@/components/ZenitPolarLogo';
 
 type ToastState = { message: string; visible: boolean; id: number };
 
-const allCipherLetters = new Set<string>();
-cipherPairs.forEach((p) => {
-  allCipherLetters.add(p.from.toLowerCase());
-  allCipherLetters.add(p.to.toLowerCase());
-  allCipherLetters.add(p.from);
-  allCipherLetters.add(p.to);
-});
-
 function App() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
@@ -186,7 +178,7 @@ function App() {
               <div className="w-7 h-7 rounded-lg bg-indigo-500/15 flex items-center justify-center">
                 <Type className="w-3.5 h-3.5 text-indigo-400" />
               </div>
-              <span className="font-display text-sm font-semibold text-slate-200">Entrada</span>
+              <label htmlFor="cipher-input" className="font-display text-sm font-semibold text-slate-200">Entrada</label>
             </div>
             <div className="flex gap-1.5">
               <RippleButton
@@ -204,6 +196,7 @@ function App() {
             </div>
           </div>
           <textarea
+            id="cipher-input"
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -249,7 +242,12 @@ function App() {
               {copied ? 'Copiado!' : 'Copiar'}
             </RippleButton>
           </div>
-          <div className="w-full h-32 bg-slate-950/50 border border-white/5 rounded-2xl p-3.5 overflow-y-auto font-mono text-[15px] leading-relaxed whitespace-pre-wrap break-words">
+          <div
+            aria-live="polite"
+            aria-label="Resultado da tradução"
+            role="status"
+            className="w-full h-32 bg-slate-950/50 border border-white/5 rounded-2xl p-3.5 overflow-y-auto font-mono text-[15px] leading-relaxed whitespace-pre-wrap break-words"
+          >
             {outputChars.length === 0 ? (
               <span className="text-slate-600">A tradução aparecerá aqui...</span>
             ) : (
@@ -295,6 +293,9 @@ function App() {
 
       {/* Toast */}
       <div
+        aria-live="polite"
+        aria-atomic="true"
+        role="status"
         className={`fixed bottom-24 left-1/2 z-50 transition-all duration-300 ${
           toast.visible
             ? 'opacity-100 translate-x-[-50%] translate-y-0'
