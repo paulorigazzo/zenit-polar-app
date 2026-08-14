@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { translateZenitPolar, cipherPairs } from '@/lib/cipher';
 import { RippleButton } from '@/components/RippleButton';
+import { ZenitPolarLogo } from '@/components/ZenitPolarLogo';
 
 type ToastState = { message: string; visible: boolean; id: number };
 
@@ -128,8 +129,8 @@ function App() {
       {/* App bar */}
       <header className="px-5 pt-5 pb-3 flex items-center justify-between relative z-10">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/40 ring-1 ring-white/10">
-            <Sparkles className="w-5 h-5 text-white" />
+          <div className="shadow-lg shadow-indigo-500/40 ring-1 ring-white/10 rounded-2xl overflow-hidden">
+            <ZenitPolarLogo size={44} />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold leading-tight tracking-tight">Zenit Polar</h1>
