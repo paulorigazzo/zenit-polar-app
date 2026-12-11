@@ -5,6 +5,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
+const { version } = JSON.parse(
+  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'),
+) as { version: string };
+
 /**
  * A one-page app does not need Workbox: this emits a small service worker
  * with the build's exact files in its precache. The cache name carries a
@@ -125,6 +129,9 @@ self.addEventListener('fetch', (event) => {
 // https://vitejs.dev/config/
 export default defineConfig({
   base: './',
+  define: {
+    __APP_VERSION__: JSON.stringify(version),
+  },
   plugins: [react(), serviceWorker()],
   resolve: {
     alias: {
