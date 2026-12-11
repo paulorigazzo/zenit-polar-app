@@ -144,7 +144,10 @@ function App() {
         </div>
         <div>
           <h1 className="font-display text-[21px] font-bold leading-none tracking-tight">Zenit Polar</h1>
-          <p className="text-[13px] text-[#98a5bf] mt-1">A cifra clássica, na hora</p>
+          <p className="text-[13px] text-[#98a5bf] mt-1">
+            A cifra clássica, na hora ·{' '}
+            <span>v{__APP_VERSION__}</span>
+          </p>
         </div>
         <RippleButton
           onClick={() => setHowOpen((open) => !open)}
