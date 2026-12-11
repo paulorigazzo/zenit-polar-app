@@ -33,3 +33,15 @@ textarea::-webkit-scrollbar-thumb {
   background: rgba(99, 102, 241, 0.3);
   border-radius: 2px;
 }
+
+/* Reduced motion: no reveal, ripple or showy transitions. The React side
+   also stops rendering the per-letter animation and ripples entirely. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, ReactNode, MouseEvent } from 'react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 type Ripple = { id: number; x: number; y: number };
 
@@ -19,9 +20,14 @@ export function RippleButton({
 }: RippleButtonProps) {
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const nextId = useRef(0);
+  const reducedMotion = usePrefersReducedMotion();
 
   const handleClick = useCallback(
     (e: MouseEvent<HTMLButtonElement>) => {
+      if (reducedMotion) {
+        onClick?.();
+        return;
+      }
       const rect = e.currentTarget.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
       const x = e.clientX - rect.left - size / 2;
@@ -33,15 +39,16 @@ export function RippleButton({
       }, 600);
       onClick?.();
     },
-    [onClick],
+    [onClick, reducedMotion],
   );
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className={`relative overflow-hidden ${className}`}
+      className={`relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${className}`}
     >
       {ripples.map((r) => (
         <span
