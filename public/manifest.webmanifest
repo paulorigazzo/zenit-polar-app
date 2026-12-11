@@ -1,5 +1,5 @@
 {
-  "background_color": "#020617",
+  "background_color": "#0a0f1c",
   "description": "Traduza textos com a cifra simétrica Zenit Polar, direto no aparelho e sem rede.",
   "display": "standalone",
   "icons": [
@@ -34,5 +34,5 @@
   "scope": ".",
   "short_name": "Zenit Polar",
   "start_url": ".",
-  "theme_color": "#020617"
+  "theme_color": "#0a0f1c"
 }
