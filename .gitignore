@@ -21,3 +21,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# PWA icons generated from public/zenit-polar-logo.png (scripts/generate-icons.mjs)
+public/icon-192.png
+public/icon-maskable-192.png
+public/icon-maskable-512.png
+public/apple-touch-icon.png

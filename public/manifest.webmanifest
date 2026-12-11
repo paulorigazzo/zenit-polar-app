@@ -1,0 +1,38 @@
+{
+  "background_color": "#020617",
+  "description": "Traduza textos com a cifra simétrica Zenit Polar, direto no aparelho e sem rede.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "zenit-polar-logo.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "icon-maskable-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Zenit Polar — Tradutor Simétrico",
+  "orientation": "any",
+  "scope": ".",
+  "short_name": "Zenit Polar",
+  "start_url": ".",
+  "theme_color": "#020617"
+}
