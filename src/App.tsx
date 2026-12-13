@@ -14,6 +14,8 @@ import { ZenitPolarLogo } from '@/components/ZenitPolarLogo';
 type ToastKind = 'success' | 'error' | 'info';
 type ToastState = { message: string; kind: ToastKind; visible: boolean; id: number };
 
+import { ThemePicker } from '@/components/ThemePicker';
+
 function App() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
@@ -137,14 +139,14 @@ function App() {
   );
 
   return (
-    <div className="h-[100dvh] overflow-y-auto bg-[#0a0f1c] text-[#eef2fb] flex flex-col relative">
+    <div className="h-[100dvh] overflow-y-auto bg-[var(--page)] text-[color:var(--ink)] flex flex-col relative">
       <header className="w-full sm:max-w-[640px] lg:max-w-[1050px] mx-auto px-5 lg:px-8 pt-5 flex items-center gap-3">
         <div className="rounded-[10px] overflow-hidden flex-none">
           <ZenitPolarLogo size={44} />
         </div>
         <div>
           <h1 className="font-display text-[21px] font-bold leading-none tracking-tight">Zenit Polar</h1>
-          <p className="text-[13px] text-[#98a5bf] mt-1">
+          <p className="text-[13px] text-[color:var(--subtitle)] mt-1">
             A cifra clássica, na hora ·{' '}
             <span>v{__APP_VERSION__}</span>
           </p>
@@ -152,7 +154,7 @@ function App() {
         <RippleButton
           onClick={() => setHowOpen((open) => !open)}
           ariaLabel="Como funciona a cifra"
-          className="ml-auto w-11 h-11 rounded-full border border-[#26314d] text-[#b9c4da] text-lg font-semibold hover:bg-white/5"
+          className="ml-auto w-11 h-11 rounded-full border border-[var(--help-edge)] text-[color:var(--help)] text-lg font-semibold surface"
         >
           ?
         </RippleButton>
@@ -163,7 +165,7 @@ function App() {
         <div
           role="img"
           aria-label="Pares da cifra: Z com P, E com O, N com L, I com A e T com R"
-          className="bg-[#111829] border border-[#222d47] rounded-2xl px-2 h-[62px] lg:max-w-md lg:mx-auto flex justify-around items-center"
+          className="bg-[var(--panel)] border border-[var(--edge)] rounded-2xl px-2 h-[62px] lg:max-w-md lg:mx-auto flex justify-around items-center"
         >
           {cipherPairs.map((pair, idx) => {
             const isActive = activePairIndex === idx;
@@ -172,9 +174,9 @@ function App() {
                 key={pair.from}
                 className={`flex flex-col items-center text-center font-mono font-bold text-[15px] leading-none transition-transform duration-300 ${isActive ? 'scale-125' : 'scale-100'}`}
               >
-                <span className={isActive ? 'text-white' : 'text-[#9aa7ff]'}>{pair.from}</span>
-                <span className="text-[#8492ad] text-[10px] my-[3px] font-display">↕</span>
-                <span className={isActive ? 'text-white' : 'text-[#39d5e8]'}>{pair.to}</span>
+                <span className={isActive ? 'text-[color:var(--ink)]' : 'text-[color:var(--zenit)]'}>{pair.from}</span>
+                <span className="text-[color:var(--arrow)] text-[10px] my-[3px] font-display">↕</span>
+                <span className={isActive ? 'text-[color:var(--ink)]' : 'text-[color:var(--polar)]'}>{pair.to}</span>
               </div>
             );
           })}
@@ -183,19 +185,20 @@ function App() {
 
       {/* How it works */}
       <div className="w-full sm:max-w-[640px] lg:max-w-[1050px] mx-auto px-5 lg:px-8">
+        <ThemePicker />
         <details
-          className="group lg:max-w-2xl lg:mx-auto"
+          className="group"
           open={howOpen}
           onToggle={(e) => setHowOpen(e.currentTarget.open)}
         >
-          <summary className="min-h-11 flex items-center justify-end gap-1.5 cursor-pointer list-none text-sm font-medium text-[#aebad2] hover:text-white rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 [&::-webkit-details-marker]:hidden">
+          <summary className="min-h-11 w-fit ml-auto flex items-center justify-end gap-1.5 cursor-pointer list-none text-sm font-medium text-[color:var(--action)] hover:text-[color:var(--ink)] rounded-lg px-1 [&::-webkit-details-marker]:hidden">
             Como funciona
             <ChevronDown aria-hidden="true" className="w-4 h-4 transition-transform group-open:rotate-180" />
           </summary>
-          <div className="mb-3 rounded-2xl bg-[#111829] border border-[#222d47] px-4 py-3 text-sm leading-relaxed text-[#c6d0e8]">
+          <div className="mb-3 rounded-2xl bg-[var(--panel)] border border-[var(--edge)] px-4 py-3 text-sm leading-relaxed text-[color:var(--explanation)]">
             <p>
-              Cada letra de <strong className="text-[#aab5ff]">ZENIT</strong> troca
-              com a correspondente de <strong className="text-[#5ee0ee]">POLAR</strong>:
+              Cada letra de <strong className="text-[color:var(--input-label)]">ZENIT</strong> troca
+              com a correspondente de <strong className="text-[color:var(--output-label)]">POLAR</strong>:
               Z↔P, E↔O, N↔L, I↔A e T↔R. Assim, “Zenit” vira “Polar”.
             </p>
             <p className="mt-2">
@@ -209,14 +212,14 @@ function App() {
       </div>
 
       <main className="w-full sm:max-w-[640px] lg:max-w-[1050px] mx-auto px-5 lg:px-8 flex flex-col flex-1 min-h-0 lg:grid lg:grid-cols-2 lg:gap-5 lg:items-stretch relative">
-        <section className="bg-[#141c2f] border border-[#283552] rounded-[22px] px-[18px] pt-2 pb-[18px] flex flex-col flex-1 min-h-[200px] lg:min-h-[320px] focus-within:border-[#9aa7ff] focus-within:ring-1 focus-within:ring-[#9aa7ff]">
+        <section className="bg-[var(--input)] border border-[var(--input-edge)] rounded-[22px] px-[18px] pt-2 pb-[18px] flex flex-col flex-1 min-h-[200px] lg:min-h-[320px] focus-within:border-[var(--zenit)] focus-within:ring-1 focus-within:ring-[var(--zenit)]">
           <div className="flex items-center min-h-[52px]">
-            <label htmlFor="cipher-input" className="text-[13px] font-bold tracking-[0.12em] uppercase text-[#aab5ff]">Entrada</label>
+            <label htmlFor="cipher-input" className="text-[13px] font-bold tracking-[0.12em] uppercase text-[color:var(--input-label)]">Entrada</label>
             <div className="ml-auto flex gap-0.5">
-              <RippleButton onClick={handlePaste} className="min-h-11 px-2.5 rounded-[10px] text-[#aebad2] text-[13.5px] font-medium hover:bg-white/5 active:scale-95">
+              <RippleButton onClick={handlePaste} className="min-h-11 px-2.5 rounded-[10px] text-[color:var(--action)] text-[13.5px] font-medium surface active:scale-95">
                 <ClipboardPaste className="w-[17px] h-[17px]" /> Colar
               </RippleButton>
-              <RippleButton onClick={handleClear} className="min-h-11 px-2.5 rounded-[10px] text-[#aebad2] text-[13.5px] font-medium hover:bg-white/5 active:scale-95">
+              <RippleButton onClick={handleClear} className="min-h-11 px-2.5 rounded-[10px] text-[color:var(--action)] text-[13.5px] font-medium surface active:scale-95">
                 <Trash2 className="w-[17px] h-[17px]" /> Limpar
               </RippleButton>
             </div>
@@ -227,36 +230,36 @@ function App() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Digite ou cole o texto aqui..."
-            className="w-full flex-1 min-h-0 bg-transparent pt-1 font-mono text-[16.5px] leading-[1.62] resize-none focus:outline-none placeholder:text-[#8492ad]"
+            className="w-full flex-1 min-h-0 bg-transparent pt-1 font-mono text-[16.5px] leading-[1.62] resize-none focus:outline-none placeholder:text-[color:var(--muted)]"
           />
-          <p className="text-[#8492ad] text-[12.5px] mt-2">
+          <p className="text-[color:var(--muted)] text-[12.5px] mt-2">
             {plural(charCount, 'caractere', 'caracteres')} · {plural(wordCount, 'palavra', 'palavras')}
           </p>
         </section>
 
         <div className="h-[54px] flex-none grid place-items-center relative z-20 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:h-auto">
-          <span aria-hidden="true" className="absolute left-3 right-3 top-1/2 h-px bg-[#202a43] lg:hidden" />
+          <span aria-hidden="true" className="absolute left-3 right-3 top-1/2 h-px bg-[var(--divider)] lg:hidden" />
           <RippleButton
             onClick={handleSwap}
             ariaLabel="Inverter campos"
-            className={`relative w-12 h-12 rounded-full bg-[#1b2742] border border-[#35466d] text-[#c6d0e8] hover:bg-[#222f4f] active:scale-90 transition-transform duration-300 ${isSwapping ? 'rotate-180' : ''}`}
+            className={`relative w-12 h-12 rounded-full bg-[var(--swap)] border border-[var(--swap-edge)] text-[color:var(--swap-ink)] hover:bg-[var(--swap-edge)] active:scale-90 transition-transform duration-300 ${isSwapping ? 'rotate-180' : ''}`}
           >
             <ArrowDownUp className="w-5 h-5 lg:rotate-90" />
           </RippleButton>
         </div>
 
-        <section className="bg-[#101a2a] border border-[#1e3a47] rounded-[22px] px-[18px] pt-2 pb-[18px] flex flex-col flex-1 min-h-[200px] lg:min-h-[320px]">
+        <section className="bg-[var(--output)] border border-[var(--output-edge)] rounded-[22px] px-[18px] pt-2 pb-[18px] flex flex-col flex-1 min-h-[200px] lg:min-h-[320px]">
           <div className="flex items-center min-h-[52px]">
-            <span id="resultado-titulo" className="text-[13px] font-bold tracking-[0.12em] uppercase text-[#5ee0ee]">Resultado</span>
+            <span id="resultado-titulo" className="text-[13px] font-bold tracking-[0.12em] uppercase text-[color:var(--output-label)]">Resultado</span>
           </div>
           <div
             role="region"
             aria-labelledby="resultado-titulo"
             tabIndex={0}
-            className="w-full flex-1 min-h-0 pt-1 overflow-y-auto font-mono text-[16.5px] leading-[1.62] whitespace-pre-wrap break-words rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+            className="w-full flex-1 min-h-0 pt-1 overflow-y-auto font-mono text-[16.5px] leading-[1.62] whitespace-pre-wrap break-words rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
           >
             {output === '' ? (
-              <span className="text-[#8492ad]">A tradução aparecerá aqui...</span>
+              <span className="text-[color:var(--muted)]">A tradução aparecerá aqui...</span>
             ) : !isAnimated ? (
               output
             ) : (
@@ -293,19 +296,19 @@ function App() {
         <div className="flex gap-2.5 mt-4 md:justify-end">
           <RippleButton
             onClick={handleCopy}
-            className={`flex-[1.35] md:flex-none md:min-w-[180px] h-14 rounded-2xl text-white text-base font-bold active:scale-[0.97] ${copied ? 'bg-emerald-700' : 'bg-[#5b5ce2] hover:bg-[#4f50d6]'}`}
+            className={`flex-[1.35] md:flex-none md:min-w-[180px] h-14 rounded-2xl text-[color:var(--primary-ink)] text-base font-bold active:scale-[0.97] ${copied ? 'bg-[var(--primary-hover)]' : 'bg-[var(--primary)] hover:bg-[var(--primary-hover)]'}`}
           >
             {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
             {copied ? 'Copiado!' : 'Copiar cifra'}
           </RippleButton>
           <RippleButton
             onClick={handleShare}
-            className="flex-1 md:flex-none md:min-w-[170px] h-14 rounded-2xl border border-[#2d3a5a] text-[#d6deee] text-[15px] font-semibold hover:bg-white/5 active:scale-[0.97]"
+            className="flex-1 md:flex-none md:min-w-[170px] h-14 rounded-2xl border border-[var(--share-edge)] text-[color:var(--share-ink)] text-[15px] font-semibold surface active:scale-[0.97]"
           >
             <Share2 className="w-5 h-5" /> Compartilhar
           </RippleButton>
         </div>
-        <p className="flex items-center justify-center gap-2 text-[#7f8da8] text-[12.5px] pt-3">
+        <p className="flex items-center justify-center gap-2 text-[color:var(--privacy)] text-[12.5px] pt-3">
           <ShieldCheck aria-hidden="true" className="w-[15px] h-[15px]" />
           Privado e offline · o texto não sai do aparelho
         </p>
@@ -323,20 +326,20 @@ function App() {
         }`}
       >
         <div
-          className={`bg-[#1b2742] text-slate-100 px-4 py-2.5 rounded-full text-sm font-semibold shadow-2xl ring-1 flex items-center gap-2 whitespace-nowrap ${
+          className={`bg-[var(--swap)] text-[color:var(--ink)] px-4 py-2.5 rounded-full text-sm font-semibold shadow-2xl ring-1 flex items-center gap-2 whitespace-nowrap ${
             toast.kind === 'error'
-              ? 'ring-rose-300/50'
+              ? 'ring-[var(--ink)]'
               : toast.kind === 'info'
-                ? 'ring-cyan-300/40'
-                : 'ring-emerald-400/40'
+                ? 'ring-[var(--zenit)]'
+                : 'ring-[var(--polar)]'
           }`}
         >
           {toast.kind === 'error' ? (
-            <CircleAlert aria-hidden="true" className="w-4 h-4 text-rose-300" />
+            <CircleAlert aria-hidden="true" className="w-4 h-4" />
           ) : toast.kind === 'info' ? (
-            <Info aria-hidden="true" className="w-4 h-4 text-cyan-300" />
+            <Info aria-hidden="true" className="w-4 h-4 text-[color:var(--zenit)]" />
           ) : (
-            <Check aria-hidden="true" className="w-4 h-4 text-emerald-400" />
+            <Check aria-hidden="true" className="w-4 h-4 text-[color:var(--polar)]" />
           )}
           {toast.message}
         </div>
