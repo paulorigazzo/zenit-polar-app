@@ -1,3 +1,4 @@
+import { createClearUndo } from '@/lib/clearUndo';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
   ClipboardPaste, Trash2, Copy, ArrowDownUp,
@@ -18,6 +19,17 @@ import { ThemePicker } from '@/components/ThemePicker';
 
 function App() {
   const [input, setInput] = useState('');
+  const [undo] = useState(createClearUndo);
+  const [canUndo, setCanUndo] = useState(false);
+
+  useEffect(() => undo.discard, [undo]);
+
+  const replaceInput = useCallback((text: string) => {
+    undo.discard();
+    setCanUndo(false);
+    setInput(text);
+  }, [undo]);
+
   const [output, setOutput] = useState('');
   const [toast, setToast] = useState<ToastState>({ message: '', kind: 'info', visible: false, id: 0 });
   const [copied, setCopied] = useState(false);
@@ -74,7 +86,7 @@ function App() {
     try {
       const text = await navigator.clipboard.readText();
       if (text) {
-        setInput(text);
+        replaceInput(text);
         inputRef.current?.focus();
         showToast('Texto colado!');
       } else {
@@ -83,18 +95,27 @@ function App() {
     } catch {
       showToast('Permissão de colar negada', 'error');
     }
-  }, [showToast]);
+  }, [replaceInput, showToast]);
 
   const handleClear = useCallback(() => {
-    if (!input) {
+    const available = undo.save(input, () => setCanUndo(false));
+    setCanUndo(available);
+    if (!available) {
       showToast('Nada para limpar', 'info');
       inputRef.current?.focus();
       return;
     }
     setInput('');
     inputRef.current?.focus();
-    showToast('Campos limpos');
-  }, [input, showToast]);
+    setToast(current => ({ ...current, visible: false }));
+  }, [input, showToast, undo]);
+
+  function restoreInput() {
+    const text = undo.take();
+    setCanUndo(false);
+    if (text) setInput(text);
+    inputRef.current?.focus();
+  }
 
   const handleSwap = useCallback(() => {
     if (!output) {
@@ -102,10 +123,10 @@ function App() {
       return;
     }
     setIsSwapping(true);
-    setInput(output);
+    replaceInput(output);
     setTimeout(() => setIsSwapping(false), 400);
     showToast('Campos invertidos');
-  }, [output, showToast]);
+  }, [output, replaceInput, showToast]);
 
   const handleShare = useCallback(async () => {
     const text = output || input;
@@ -228,10 +249,25 @@ function App() {
             id="cipher-input"
             ref={inputRef}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => replaceInput(e.target.value)}
             placeholder="Digite ou cole o texto aqui..."
             className="w-full flex-1 min-h-0 bg-transparent pt-1 font-mono text-[16.5px] leading-[1.62] resize-none focus:outline-none placeholder:text-[color:var(--muted)]"
           />
+          <span role="status" className="sr-only">
+            {canUndo && 'Texto limpo. Desfazer disponível por seis segundos.'}
+          </span>
+          {canUndo && (
+            <div className="fixed bottom-[calc(6rem+max(1.125rem,env(safe-area-inset-bottom)))] left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl bg-[var(--swap)] py-1 pl-4 pr-2 text-sm font-medium text-[color:var(--ink)] shadow-lg ring-1 ring-[var(--swap-edge)]">
+              <span aria-hidden="true">{toast.visible ? toast.message : 'Texto limpo'}</span>
+              <button
+                type="button"
+                className="surface min-h-11 rounded-xl px-3 font-bold text-[color:var(--polar)]"
+                onClick={restoreInput}
+              >
+                Desfazer
+              </button>
+            </div>
+          )}
           <p className="text-[color:var(--muted)] text-[12.5px] mt-2">
             {plural(charCount, 'caractere', 'caracteres')} · {plural(wordCount, 'palavra', 'palavras')}
           </p>
@@ -320,7 +356,7 @@ function App() {
         aria-atomic="true"
         role={toast.kind === 'error' ? 'alert' : 'status'}
         className={`fixed bottom-24 left-1/2 z-50 transition-all duration-300 ${
-          toast.visible
+          toast.visible && !canUndo
             ? 'opacity-100 translate-x-[-50%] translate-y-0'
             : 'opacity-0 translate-x-[-50%] translate-y-4 pointer-events-none'
         }`}
