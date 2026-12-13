@@ -48,12 +48,12 @@ export function RippleButton({
       onClick={handleClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className={`relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
       {ripples.map((r) => (
         <span
           key={r.id}
-          className="absolute rounded-full bg-white/30 pointer-events-none animate-ripple"
+          className="absolute rounded-full bg-[color-mix(in_srgb,currentColor_15%,transparent)] pointer-events-none animate-ripple"
           style={{
             left: r.x,
             top: r.y,
